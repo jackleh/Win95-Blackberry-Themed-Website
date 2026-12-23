@@ -37,6 +37,13 @@ jobs:
       - name: Add .nojekyll (so the _framework folder is served)
         run: touch release/wwwroot/.nojekyll
 
+      # Browsers keep css/js for 10 minutes. Without this, a release can run with
+      # the previous release's styles.
+      - name: Version the css and js links
+        run: |
+          perl -pi -e 's{(href|src)="((?:css|js)/[^"]+|Website\.styles\.css)"}{$1="$2?v=$ENV{GITHUB_SHA}"}g' release/wwwroot/index.html
+          grep -q "Website.styles.css?v=$GITHUB_SHA" release/wwwroot/index.html
+
       - name: Add SPA 404 fallback
         run: cp release/wwwroot/index.html release/wwwroot/404.html
 

@@ -584,6 +584,8 @@
     top: 24px;
     width: min(1000px, calc(100vw - 150px));
     height: min(760px, calc(100vh - 90px));
+    min-width: 320px;
+    min-height: 260px;
 }
 
 .browser-toolbar,
