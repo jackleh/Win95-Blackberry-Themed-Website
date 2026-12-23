@@ -17,11 +17,13 @@
   "win95ResumeFileName": "resume.md",
   "win95ProjectsFileName": "projects.md",
   "win95ContactFileName": "contact.txt",
+  "win95GamesFileName": "games.url",
   "win95Video1Title": "lain_phone.mp4",
   "win95Video2Title": "lain_vhs.mp4",
   "win95Video3Title": "lain_falling_dance.mp4",
   "win95PaintInitImageUrl": "media/image/lain.png",
   "faviconInitials": "JL",
+  "gamesUrl": "https://sloh37.com",
   "donateLink": "https://ko-fi.com/jackleh",
   "donateText": "Tip me a Coffee",
   "win95VfsEntries": [
@@ -72,6 +74,14 @@
       "fileUrl": null,
       "fileType": "desktop",
       "action": "open-contact"
+    },
+    {
+      "path": "C:\\Desktop",
+      "name": "games.url",
+      "isDir": false,
+      "fileUrl": null,
+      "fileType": "desktop",
+      "action": "open-games"
     },
     {
       "path": "C:\\COPLAND",

@@ -32,6 +32,9 @@
                 <Switch x:Name="Win95EnabledSwitch" />
             </HorizontalStackLayout>
 
+            <Label Text="Games Link" FontAttributes="Bold" />
+            <Entry x:Name="GamesUrlEntry" Placeholder="https://yourgames.com" Keyboard="Url" />
+
             <Label Text="Donate Link" FontAttributes="Bold" />
             <Entry x:Name="DonateLinkEntry" Placeholder="https://ko-fi.com/username" Keyboard="Url" />
 
@@ -85,6 +88,9 @@
 
             <Label Text="Contact File Name" FontAttributes="Bold" />
             <Entry x:Name="ContactFileEntry" Placeholder="contact.txt" />
+
+            <Label Text="Games Shortcut Name" FontAttributes="Bold" />
+            <Entry x:Name="GamesFileEntry" Placeholder="games.url" />
 
             <BoxView HeightRequest="2" Color="{StaticResource Primary}" />
 

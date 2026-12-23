@@ -24,6 +24,7 @@ public partial class SiteConfigPage : ContentPage
         var c = _dataService.SiteConfig;
         SiteTitleEntry.Text = c.SiteTitle;
         Win95EnabledSwitch.IsToggled = c.Win95Enabled;
+        GamesUrlEntry.Text = c.GamesUrl;
         DonateLinkEntry.Text = c.DonateLink;
         DonateTextEntry.Text = c.DonateText;
 
@@ -40,6 +41,7 @@ public partial class SiteConfigPage : ContentPage
         ResumeFileEntry.Text = c.Win95ResumeFileName;
         ProjectsFileEntry.Text = c.Win95ProjectsFileName;
         ContactFileEntry.Text = c.Win95ContactFileName;
+        GamesFileEntry.Text = c.Win95GamesFileName;
 
         Video1UrlEntry.Text = c.Win95Video1Url;
         Video1TitleEntry.Text = c.Win95Video1Title;
@@ -59,6 +61,7 @@ public partial class SiteConfigPage : ContentPage
         var c = _dataService.SiteConfig;
         c.SiteTitle = SiteTitleEntry.Text ?? string.Empty;
         c.Win95Enabled = Win95EnabledSwitch.IsToggled;
+        c.GamesUrl = GamesUrlEntry.Text ?? string.Empty;
         c.DonateLink = DonateLinkEntry.Text ?? string.Empty;
         c.DonateText = DonateTextEntry.Text ?? string.Empty;
 
@@ -75,6 +78,7 @@ public partial class SiteConfigPage : ContentPage
         c.Win95ResumeFileName = ResumeFileEntry.Text ?? string.Empty;
         c.Win95ProjectsFileName = ProjectsFileEntry.Text ?? string.Empty;
         c.Win95ContactFileName = ContactFileEntry.Text ?? string.Empty;
+        c.Win95GamesFileName = GamesFileEntry.Text ?? string.Empty;
 
         c.Win95Video1Url = Video1UrlEntry.Text ?? string.Empty;
         c.Win95Video1Title = Video1TitleEntry.Text ?? string.Empty;

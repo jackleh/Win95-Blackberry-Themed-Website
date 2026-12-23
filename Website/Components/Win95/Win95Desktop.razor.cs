@@ -27,6 +27,8 @@ public partial class Win95Desktop
     private string ResumeFileName     => BaseViewModel.SiteConfig?.Win95ResumeFileName     ?? "resume.md";
     private string ProjectsFileName   => BaseViewModel.SiteConfig?.Win95ProjectsFileName   ?? "projects.md";
     private string ContactFileName    => BaseViewModel.SiteConfig?.Win95ContactFileName    ?? "contact.txt";
+    private string GamesFileName      => BaseViewModel.SiteConfig?.Win95GamesFileName      ?? "games.url";
+    private string GamesHref          => SafeHref(BaseViewModel.SiteConfig?.GamesUrl);
     private string Video1Title        => BaseViewModel.SiteConfig?.Win95Video1Title        ?? "lain_phone.mp4";
     private string Video2Title        => BaseViewModel.SiteConfig?.Win95Video2Title        ?? "lain_vhs.mp4";
     private string Video3Title        => BaseViewModel.SiteConfig?.Win95Video3Title        ?? "lain_falling_dance.mp4";
@@ -191,6 +193,7 @@ public partial class Win95Desktop
                     case "open-resume":   OpenResumeWindow();   break;
                     case "open-projects": OpenProjectsWindow(); break;
                     case "open-contact":  OpenContactWindow();  break;
+                    case "open-games":    await OpenGames();    break;
                 }
                 break;
 
