@@ -39,6 +39,7 @@ A Blazor WebAssembly personal portfolio with two interactive UIs: a retro **Wind
 - **CMD** — `dir`, `cd`, `type`, `open`, and shortcut commands backed by a configurable VFS; **Up/Down arrows recall previous commands** like a real shell
 - **Notepad** — opens any text/JSON file from the VFS in an editable window
 - **Paint** — canvas paint app; loads images from the VFS or via CMD (`open image.png`)
+- **Internet Explorer** — opens the games site (`gamesUrl`) in a window on the desktop
 - **BlackBerry mobile UI** — rendered automatically for viewports under 820 px; shows About, Projects, Contacts, and Games apps
 - **Fully data-driven** — all content lives in `wwwroot/data/*.json`; no C# changes required to customize copy
 - **Zero backend** — static Blazor WASM; deploys to GitHub Pages, Netlify, Azure Static Web Apps, etc.

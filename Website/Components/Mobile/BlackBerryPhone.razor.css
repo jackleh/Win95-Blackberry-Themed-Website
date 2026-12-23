@@ -182,6 +182,20 @@
     user-select: text;
 }
 
+.bb-newtab {
+    margin-left: auto;
+    padding: 5px 9px;
+    border: 1px solid #5a6675;
+    border-radius: 6px;
+    background: linear-gradient(#566276, #333c49);
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.bb-app-content.bb-browser { padding: 0; overflow: hidden; }
+.bb-browser-frame { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+
 .bb-section { margin-bottom: 16px; }
 .bb-name { font-size: 22px; font-weight: 700; margin: 0; color: #fff; }
 .bb-tagline { margin: 2px 0 0; color: #6fb6ff; font-size: 14px; }

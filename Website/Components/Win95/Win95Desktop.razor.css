@@ -578,6 +578,114 @@
     opacity: 0.75;
 }
 
+/* ── Browser window ── */
+.browser-window {
+    left: 120px;
+    top: 24px;
+    width: min(1000px, calc(100vw - 150px));
+    height: min(760px, calc(100vh - 90px));
+}
+
+.browser-toolbar,
+.browser-address {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 3px 6px;
+    border-bottom: 1px solid #808080;
+    box-shadow: 0 1px 0 #ffffff;
+}
+
+.browser-toolbar { gap: 2px; }
+.browser-address { gap: 6px; font-size: 11px; }
+
+.browser-tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 54px;
+    padding: 2px 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #000000;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.browser-tool span {
+    font-size: 15px;
+    line-height: 18px;
+    color: #000080;
+}
+
+.browser-tool:hover:not(:disabled) {
+    border-color: #ffffff #808080 #808080 #ffffff;
+}
+
+.browser-tool:active:not(:disabled) {
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.browser-tool:disabled,
+.browser-tool:disabled span {
+    color: #808080;
+    text-shadow: 1px 1px 0 #ffffff;
+    cursor: default;
+}
+
+.browser-address input {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    border-radius: 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+}
+
+/* The side padding leaves room to grab the window edges for resizing. */
+.browser-body {
+    flex: 1;
+    min-height: 0;
+    padding: 3px 5px 0;
+}
+
+.browser-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    background: #ffffff;
+}
+
+/* An iframe swallows mouse events, so switch it off while a window is being
+   dragged or resized, and while a click should close the start menu. */
+.browser-frame.inactive,
+html.win95-mousedown .browser-frame {
+    pointer-events: none;
+}
+
+.browser-status {
+    flex-shrink: 0;
+    margin: 3px 5px 5px;
+    padding: 2px 5px;
+    font-size: 11px;
+    border: 1px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* ── PDF icon ── */
 .pdf-icon {
     background: #ffffff;
