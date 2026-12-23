@@ -1,5 +1,22 @@
 let _zTop = 100;
 
+// Iframes swallow mouse events. The class lets CSS switch them off while the
+// mouse is held down, so windows can be dragged and resized across them.
+document.addEventListener('mousedown', () => {
+    document.documentElement.classList.add('win95-mousedown');
+    // Let go of the iframe so the next click inside it is noticed below.
+    if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur();
+}, true);
+document.addEventListener('mouseup', () => document.documentElement.classList.remove('win95-mousedown'), true);
+
+// Clicking inside an iframe only shows up here as the page losing focus.
+window.addEventListener('blur', () => {
+    document.documentElement.classList.remove('win95-mousedown');
+    const active = document.activeElement;
+    const win = active?.tagName === 'IFRAME' && active.closest('.win95-window');
+    if (win) win.style.zIndex = ++_zTop;
+});
+
 window.dragHelper = {
     raiseWindow: function (id) {
         const el = document.getElementById(id);

@@ -34,13 +34,12 @@
                         <span class="bb-icon-label">@icon.Label</span>
                     </button>
                 }
-                @{ var games = SafeHref(BaseViewModel.SiteConfig?.GamesUrl); }
-                @if (!string.IsNullOrEmpty(games))
+                @if (!string.IsNullOrEmpty(_gamesUrl))
                 {
-                    <a class="bb-app-icon" href="@games" target="_blank" rel="noopener noreferrer">
+                    <button class="bb-app-icon" @onclick="() => Open(App.Games)">
                         <span class="bb-icon-tile tile-red">@SvgGames</span>
                         <span class="bb-icon-label">Games</span>
-                    </a>
+                    </button>
                 }
             </div>
         </div>
@@ -53,8 +52,16 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
                 <span class="bb-app-title">@_appTitle</span>
+                @if (_app == App.Games)
+                {
+                    <a class="bb-newtab" href="@_gamesUrl" target="_blank" rel="noopener noreferrer">New tab</a>
+                }
             </div>
-            <div class="bb-app-content">
+            <div class="bb-app-content @(_app == App.Games ? "bb-browser" : "")">
+                @if (_app == App.Games)
+                {
+                    <iframe class="bb-browser-frame" src="@_gamesUrl" title="@_appTitle"></iframe>
+                }
                 @if (_app == App.About)
                 {
                     <div class="bb-section">
@@ -214,7 +221,7 @@
 </div>
 
 @code {
-    private enum App { Home, About, Projects, Contacts }
+    private enum App { Home, About, Projects, Contacts, Games }
 
     private record IconDef(string Label, MarkupString Svg, string TileClass, App Target);
 
@@ -241,6 +248,8 @@
     private Resume? _resume => BaseViewModel.Resume;
     private List<ProjectsInfo.Project>? _projects => BaseViewModel.ProjectsInfo?.Projects;
 
+    private string _gamesUrl => SafeHref(BaseViewModel.SiteConfig?.GamesUrl);
+
     private readonly IconDef[] _icons =
     [
         new("About",    SvgAbout,    "tile-blue",   App.About),
@@ -253,6 +262,7 @@
         App.About    => "About",
         App.Projects => "Projects",
         App.Contacts => "Contacts",
+        App.Games    => DisplayUrl(_gamesUrl),
         _            => string.Empty
     };
 

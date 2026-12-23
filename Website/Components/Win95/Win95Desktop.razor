@@ -314,6 +314,39 @@
             </div>
         }
 
+        @if (_browserOpen)
+        {
+            <div class="win95-window browser-window @(_browserMinimized ? "minimized" : "") @(_browserMaximized ? "maximized" : "")"
+                 id="browserWindow">
+                <div class="win95-titlebar" id="browserTitleBar">
+                    <span class="win95-title">@BrowserTitle</span>
+                    <div class="win95-controls">
+                        <button class="win95-btn" @onclick:stopPropagation @onclick="() => _browserMinimized = true">_</button>
+                        <button class="win95-btn" @onclick:stopPropagation @onclick="() => _browserMaximized = !_browserMaximized">□</button>
+                        <button class="win95-btn" @onclick:stopPropagation @onclick="() => _browserOpen = false">×</button>
+                    </div>
+                </div>
+                <div class="browser-toolbar">
+                    <button class="browser-tool" disabled><span>◄</span>Back</button>
+                    <button class="browser-tool" disabled><span>►</span>Forward</button>
+                    <button class="browser-tool" @onclick="RefreshBrowser"><span>↻</span>Refresh</button>
+                    <a class="browser-tool" href="@GamesHref" target="_blank" rel="noopener noreferrer"><span>⧉</span>New tab</a>
+                </div>
+                <div class="browser-address">
+                    <label for="browserAddress">Address</label>
+                    <input id="browserAddress" value="@GamesHref" readonly spellcheck="false" />
+                </div>
+                <div class="browser-body">
+                    <iframe @key="_browserLoads"
+                            class="browser-frame @(_startMenuOpen ? "inactive" : "")"
+                            src="@GamesHref"
+                            title="@GamesHost"
+                            @onload="() => _browserLoading = false"></iframe>
+                </div>
+                <div class="browser-status">@(_browserLoading ? $"Opening page {GamesHref}..." : "Done")</div>
+            </div>
+        }
+
         @if (_notepadOpen)
         {
             <div class="win95-window notepad-window @(_notepadMinimized ? "minimized" : "") @(_notepadMaximized ? "maximized" : "")"
@@ -455,6 +488,13 @@
                     @CmdExeName
                 </div>
             }
+            @if (_browserOpen)
+            {
+                <div class="taskbar-item @(!_browserMinimized ? "active" : "")"
+                     @onclick="ToggleBrowserFromTaskbar">
+                    @BrowserTitle
+                </div>
+            }
             @if (_notepadOpen)
             {
                 <div class="taskbar-item @(!_notepadMinimized ? "active" : "")"
@@ -525,6 +565,10 @@
 
     // Start menu
     private bool _startMenuOpen;
+
+    // Browser (shows the games site)
+    private bool _browserOpen, _browserMinimized, _browserMaximized, _browserNeedsInit, _browserLoading;
+    private int  _browserLoads;
 
     // Content file windows
     private bool _projectsOpen, _projectsMinimized, _projectsMaximized, _projectsNeedsInit;
@@ -620,6 +664,14 @@
             await JS.InvokeVoidAsync("dragHelper.enableDrag",   "cmdWindow", "cmdTitleBar");
             await JS.InvokeVoidAsync("dragHelper.enableResize", "cmdWindow");
             await JS.InvokeVoidAsync("dragHelper.raiseWindow",  "cmdWindow");
+        }
+
+        if (_browserNeedsInit && _browserOpen)
+        {
+            _browserNeedsInit = false;
+            await JS.InvokeVoidAsync("dragHelper.enableDrag",   "browserWindow", "browserTitleBar");
+            await JS.InvokeVoidAsync("dragHelper.enableResize", "browserWindow");
+            await JS.InvokeVoidAsync("dragHelper.raiseWindow",  "browserWindow");
         }
 
         if (_projectsNeedsInit && _projectsOpen)
@@ -894,6 +946,11 @@
         _paintMinimized = !_paintMinimized;
         if (!_paintMinimized) await JS.InvokeVoidAsync("dragHelper.raiseWindow", "paintWindow");
     }
+    private async Task ToggleBrowserFromTaskbar()
+    {
+        _browserMinimized = !_browserMinimized;
+        if (!_browserMinimized) await JS.InvokeVoidAsync("dragHelper.raiseWindow", "browserWindow");
+    }
     private async Task ToggleProjectsFromTaskbar()
     {
         _projectsMinimized = !_projectsMinimized;
@@ -930,11 +987,21 @@
         _contactNeedsInit = true;
     }
 
-    // Games live on their own site, so this opens a new tab instead of a window.
-    private async Task OpenGames()
+    // ── Browser ──────────────────────────────────────────────────────────────
+    private void OpenGames()
     {
         if (string.IsNullOrEmpty(GamesHref)) return;
-        await JS.InvokeVoidAsync("open", GamesHref, "_blank", "noopener,noreferrer");
+        if (!_browserOpen) _browserLoading = true;
+        _browserOpen = true;
+        _browserMinimized = false;
+        _browserNeedsInit = true;
+    }
+
+    // A new @key replaces the iframe, which reloads the page.
+    private void RefreshBrowser()
+    {
+        _browserLoading = true;
+        _browserLoads++;
     }
 
     // ── Notepad ──────────────────────────────────────────────────────────────
