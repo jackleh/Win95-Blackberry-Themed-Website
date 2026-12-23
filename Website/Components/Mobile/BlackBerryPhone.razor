@@ -34,6 +34,14 @@
                         <span class="bb-icon-label">@icon.Label</span>
                     </button>
                 }
+                @{ var games = SafeHref(BaseViewModel.SiteConfig?.GamesUrl); }
+                @if (!string.IsNullOrEmpty(games))
+                {
+                    <a class="bb-app-icon" href="@games" target="_blank" rel="noopener noreferrer">
+                        <span class="bb-icon-tile tile-red">@SvgGames</span>
+                        <span class="bb-icon-label">Games</span>
+                    </a>
+                }
             </div>
         </div>
     }
@@ -218,6 +226,9 @@
 
     private static readonly MarkupString SvgContacts = new(
         @"<svg viewBox=""0 0 24 24"" fill=""currentColor"" xmlns=""http://www.w3.org/2000/svg""><path d=""M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z""/></svg>");
+
+    private static readonly MarkupString SvgGames = new(
+        @"<svg viewBox=""0 0 24 24"" fill=""currentColor"" fill-rule=""evenodd"" xmlns=""http://www.w3.org/2000/svg""><path d=""M7 6h10a5 5 0 0 1 5 5l.5 5a2.6 2.6 0 0 1-4.6 1.8L16 15.500H8l-1.900 2.300A2.600 2.600 0 0 1 1.500 16L2 11a5 5 0 0 1 5-5zM7 8.500v1.500H5.500v1.500H7V13h1.500v-1.500H10V10H8.500V8.500zM15 11a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zM17.500 8.300a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400z""/></svg>");
 
     private App _app = App.Home;
 

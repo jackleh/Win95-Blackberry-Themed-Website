@@ -567,6 +567,17 @@
     );
 }
 
+/* ── Games shortcut icon ── */
+.games-icon svg {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff;
+}
+
+.desktop-icon:hover .games-icon svg {
+    opacity: 0.75;
+}
+
 /* ── PDF icon ── */
 .pdf-icon {
     background: #ffffff;

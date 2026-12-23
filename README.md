@@ -39,7 +39,7 @@ A Blazor WebAssembly personal portfolio with two interactive UIs: a retro **Wind
 - **CMD** — `dir`, `cd`, `type`, `open`, and shortcut commands backed by a configurable VFS; **Up/Down arrows recall previous commands** like a real shell
 - **Notepad** — opens any text/JSON file from the VFS in an editable window
 - **Paint** — canvas paint app; loads images from the VFS or via CMD (`open image.png`)
-- **BlackBerry mobile UI** — rendered automatically for viewports under 820 px; shows About, Projects, and Contacts apps
+- **BlackBerry mobile UI** — rendered automatically for viewports under 820 px; shows About, Projects, Contacts, and Games apps
 - **Fully data-driven** — all content lives in `wwwroot/data/*.json`; no C# changes required to customize copy
 - **Zero backend** — static Blazor WASM; deploys to GitHub Pages, Netlify, Azure Static Web Apps, etc.
 
@@ -73,7 +73,7 @@ All content lives in `Website/wwwroot/data/`. Edit these JSON files directly (or
 | `resume.json` | Tagline, email, phone, location, work history, education, skills |
 | `projects.json` | Project list shown in CMD and mobile Projects app |
 | `contact.json` | Contact note and call-to-action banner in CMD |
-| `siteConfig.json` | Win95 OS name/version, desktop wallpaper, app exe names, video URLs, virtual filesystem (VFS) |
+| `siteConfig.json` | Win95 OS name/version, desktop wallpaper, app exe names, games link, video URLs, virtual filesystem (VFS) |
 
 #### Changing the OS theme
 
@@ -104,7 +104,7 @@ The virtual filesystem is defined by the `Win95VfsEntries` array in `siteConfig.
 
 | `FileType` | Behavior when opened |
 |---|---|
-| `desktop` | Triggers a built-in action (`open-resume`, `open-projects`, `open-contact`) |
+| `desktop` | Triggers a built-in action (`open-resume`, `open-projects`, `open-contact`, `open-games`) |
 | `text` | Opens the file in Notepad (fetches `FileUrl`) |
 | `image` | Opens the file in Paint (fetches `FileUrl`) |
 | `exe` | Runs a built-in app (`run-cmd`, `run-paint`, `run-notepad`) |

@@ -21,6 +21,16 @@
                 <div class="icon-img txt-icon"></div>
                 <div class="icon-label">@ContactFileName</div>
             </div>
+
+            @if (!string.IsNullOrEmpty(GamesHref))
+            {
+                <div class="desktop-icon" @ondblclick="OpenGames" title="@GamesHref">
+                    <div class="icon-img games-icon">
+                        <svg viewBox="0 0 32 32" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h32v32H0z"/><path fill="#c23a38" d="M4 5h11v19H4v-4h7v-4H4v-4h7V9H4zM17 5h11v19h-4V9h-7z"/><path fill="#fff" d="M4 26h24v3H4z"/></svg>
+                    </div>
+                    <div class="icon-label">@GamesFileName</div>
+                </div>
+            }
         </div>
 
         @if (_videoOpen)
@@ -918,6 +928,13 @@
         _contactOpen = true;
         _contactMinimized = false;
         _contactNeedsInit = true;
+    }
+
+    // Games live on their own site, so this opens a new tab instead of a window.
+    private async Task OpenGames()
+    {
+        if (string.IsNullOrEmpty(GamesHref)) return;
+        await JS.InvokeVoidAsync("open", GamesHref, "_blank", "noopener,noreferrer");
     }
 
     // ── Notepad ──────────────────────────────────────────────────────────────
